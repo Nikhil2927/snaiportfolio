@@ -22,7 +22,6 @@
   const radarCtx = radarCanvas.getContext("2d");
   const promptBanner = document.getElementById("nearby-prompt");
   const promptText = document.getElementById("nearby-prompt-text");
-
   const modal = document.getElementById("section-modal");
   const modalBackdrop = document.getElementById("modal-backdrop");
   const modalCloseBtn = document.getElementById("modal-close");
