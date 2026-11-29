@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C Nikhil Reddy — Rayquaza Sky Portfolio</title>
+  <meta
+    name="description"
+    content="Interactive Rayquaza sky-flight portfolio of C Nikhil Reddy (E26B07F0880): Education, S&AI Pull Requests, Sports Achievements, Skills, Live AI/Web Projects, and Contact."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fullscreen 3D Sky World Canvas -->
+  <canvas id="sky-canvas" aria-label="Interactive 3D Rayquaza Sky Portfolio Map"></canvas>
+
+  <!-- Projected 3D Shrine Waypoint Markers -->
+  <div id="shrine-labels" class="shrine-labels" aria-hidden="false"></div>
+
+  <!-- Clean Top HUD -->
+  <header class="hud-bar">
+    <div class="hud-brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <strong class="brand-title">C Nikhil Reddy</strong>
+        <span class="brand-sub">Rayquaza Sky Realm · <span id="visited-count">0 / 6</span></span>
+      </div>
+    </div>
+
+    <nav class="hud-shrines" id="hud-shrines" aria-label="Portfolio Shrines"></nav>
+
+    <div class="hud-actions">
+      <button type="button" id="full-view-btn" class="btn-hud-primary">All 6 Sections</button>
+      <button type="button" id="sfx-toggle" class="btn-hud-ghost">SFX: ON</button>
+    </div>
+  </header>
+
+  <!-- Nearby Shrine Prompt -->
+  <div id="nearby-prompt" class="nearby-prompt" role="status" aria-live="polite">
+    <span id="nearby-prompt-text">Near Shrine — Press E or Enter to open</span>
+  </div>
+
+  <!-- Bottom Flight Controls + Radar -->
+  <div class="hud-bottom">
+    <div class="controls-hint">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / Arrows Fly</span>
+      <span><kbd>R</kbd><kbd>F</kbd> Climb / Dive</span>
+      <span><kbd>Shift</kbd> Boost</span>
+      <span>Drag Sky to Orbit · Click Shrine to Fly</span>
+    </div>
+
+    <div class="radar-card" aria-label="Sky Map Radar">
+      <canvas id="radar-canvas" width="164" height="98"></canvas>
+    </div>
+  </div>
+
+  <!-- Touch Controls for Mobile -->
+  <div class="touch-controls" aria-label="Touch Flight Controls">
+    <div class="dpad">
+      <button type="button" class="dpad-btn up" data-dir="up" aria-label="Fly Up">▲</button>
+      <button type="button" class="dpad-btn left" data-dir="left" aria-label="Fly Left">◀</button>
+      <button type="button" class="dpad-btn right" data-dir="right" aria-label="Fly Right">▶</button>
+      <button type="button" class="dpad-btn down" data-dir="down" aria-label="Fly Down">▼</button>
+    </div>
+    <button type="button" id="touch-boost" class="boost-btn">Boost</button>
+  </div>
+
+  <!-- Welcome Overlay -->
+  <section id="welcome-overlay" class="welcome-overlay" aria-label="Welcome">
+    <div class="welcome-card">
+      <div class="welcome-eyebrow">Emerald Sky Portfolio · E26B07F0880</div>
+      <h1>Ride Rayquaza Across the Sky</h1>
+      <p>
+        Pilot <strong>Rayquaza</strong> to the <strong>6 Sky Shrines</strong> to unlock each section of C Nikhil Reddy’s
+        portfolio — Education, all 10 S&amp;AI GitHub Pull Requests, Sports Achievements, Skills, Live Web Projects, and Contact.
+      </p>
+      <div class="welcome-actions">
+        <button type="button" id="start-flight-btn" class="btn-primary">Take Flight on Rayquaza</button>
+        <button type="button" id="open-full-from-welcome" class="btn-outline">View All 6 Sections</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shrine Section Modal -->
+  <div id="section-modal" class="section-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-backdrop" class="modal-backdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span id="modal-num" class="modal-eyebrow">01 · Shrine</span>
+          <h2 id="modal-title">Section Title</h2>
+          <p id="modal-subtitle" class="modal-subtitle"></p>
+        </div>
+        <button type="button" id="modal-close" class="icon-close" aria-label="Close section">✕</button>
+      </div>
+
+      <div id="modal-body" class="modal-body"></div>
+
+      <div class="modal-footer">
+        <div class="modal-nav-group">
+          <button type="button" id="modal-prev" class="btn-outline-sm">← Previous Shrine</button>
+          <button type="button" id="modal-next" class="btn-outline-sm">Next Shrine →</button>
+        </div>
+        <button type="button" id="modal-back-sky" class="btn-primary-sm">Fly Back to Sky</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Portfolio Reader Mode (All 6 Sections in One Clean Scrollable View) -->
+  <div id="full-portfolio-view" class="full-view" aria-hidden="true">
+    <div class="full-view-inner">
+      <div class="full-view-topbar">
+        <div>
+          <span class="modal-eyebrow">Complete Rubric Portfolio · C Nikhil Reddy (E26B07F0880)</span>
+          <h1>All 6 Portfolio Sections</h1>
+        </div>
+        <button type="button" id="close-full-view" class="btn-primary-sm">Return to Rayquaza Sky Game</button>
+      </div>
+      <div id="full-view-sections" class="full-sections-stack"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
+
